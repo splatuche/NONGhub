@@ -2,15 +2,14 @@
 
 NONGHub is an open-source Geometry Dash NONG manager for Geode, initially targeting Android.
 
-> **Status: prototype / first build.** This repository currently contains the initial Geode project and Android CI pipeline. The in-game NONG selection and audio replacement features are not implemented yet.
+## Current status
 
-## Planned features
-
-- Add a NONG selector to the level information screen.
-- Import audio files selected by the player from device storage.
-- Associate multiple replacement tracks with a Geometry Dash level or song.
-- Choose the active track before starting a level.
-- Optional community catalogue with creator attribution, moderation, and links to authorized sources.
+- [x] Initial Geode mod loads on Android.
+- [x] NONGHub button added to the level information screen.
+- [ ] Import audio files selected by the player from device storage.
+- [ ] Associate replacement tracks with a Geometry Dash level or song.
+- [ ] Replace the level's music during gameplay.
+- [ ] Optional community catalogue with creator attribution, moderation, and links to authorized sources.
 
 NONGHub will not extract audio from YouTube or other services. Audio imports should be files the player is allowed to use.
 
