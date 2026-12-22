@@ -1,0 +1,11 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "android": "2.2091"
+  },
+  "id": "splatuche.nonghub",
+  "name": "NONGHub",
+  "version": "v0.1.0",
+  "developer": "Splatuche",
+  "description": "A community-focused NONG manager for Geometry Dash."
+}
