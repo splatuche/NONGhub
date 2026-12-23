@@ -5,7 +5,7 @@
   },
   "id": "splatuche.nonghub",
   "name": "NONGHub",
-  "version": "v0.1.0",
+  "version": "v0.2.0",
   "developer": "Splatuche",
-  "description": "A community-focused NONG manager for Geometry Dash."
+  "description": "Import and organize local replacement audio for Geometry Dash levels."
 }
