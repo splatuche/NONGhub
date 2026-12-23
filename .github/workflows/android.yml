@@ -54,5 +54,5 @@ jobs:
           name: NONGHub Android build ${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           generate_release_notes: false
-          files: ${{ steps.combine.outputs.build-output }}
+          files: ${{ steps.combine.outputs.build-output }}/*.geode
           fail_on_unmatched_files: true
