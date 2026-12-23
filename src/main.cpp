@@ -38,7 +38,12 @@ namespace {
                     return; // The player cancelled the picker.
                 }
 
-                auto extension = selected->extension().string();
+                auto extensionView = selected->extension();
+                if (!extensionView) {
+                    showImportMessage("NONGHub", "The selected file has no supported audio extension.");
+                    return;
+                }
+                std::string extension(*extensionView);
                 std::transform(extension.begin(), extension.end(), extension.begin(),
                     [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
