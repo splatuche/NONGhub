@@ -9,12 +9,17 @@ class $modify(NONGHubLevelInfoLayer, LevelInfoLayer) {
             return false;
         }
 
-        // Add NONGHub to the existing left-side menu on the level information screen.
-        auto menu = this->getChildByID("left-side-menu");
+        // Create our own menu instead of relying on optional Node ID mods.
+        // This keeps the NONGHub button visible on a standard Geode install.
+        auto winSize = CCDirector::get()->getWinSize();
+        auto menu = CCMenu::create();
         if (!menu) {
-            log::warn("NONGHub: could not find the level info left-side menu.");
+            log::warn("NONGHub: failed to create the button menu.");
             return true;
         }
+
+        menu->setPosition({winSize.width / 2.f, 35.f});
+        this->addChild(menu, 100);
 
         auto button = CCMenuItemExt::createSpriteExtra(
             ButtonSprite::create("NONGHub"),
@@ -29,17 +34,17 @@ class $modify(NONGHubLevelInfoLayer, LevelInfoLayer) {
         }
 
         button->setID("nonghub-button"_spr);
-        button->setPosition({0.f, -100.f});
         menu->addChild(button);
+        menu->updateLayout();
 
-        log::info("NONGHub button added to the level information screen.");
+        log::info("NONGHub: level info button created.");
         return true;
     }
 
     void openNONGHub() {
         FLAlertLayer::create(
             "NONGHub",
-            "The NONGHub interface is now connected to the level screen!<cr><cy>Audio import and music replacement are the next development steps.</c>",
+            "The NONGHub interface is connected!<cr><cy>Audio import and music replacement are the next development steps.</c>",
             "OK"
         )->show();
     }
