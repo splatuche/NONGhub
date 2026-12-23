@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build ${{ matrix.target }}
@@ -30,12 +33,26 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
       - name: Combine builds
         uses: geode-sdk/build-geode-mod/combine@main
         id: combine
 
-      - name: Upload Geode artifact
+      - name: Upload Geode artifact (ZIP fallback)
         uses: actions/upload-artifact@v7
         with:
           name: NONGHub-Android
           path: ${{ steps.combine.outputs.build-output }}
+
+      - name: Publish direct .geode download
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}
+          name: NONGHub Android build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: false
+          files: ${{ steps.combine.outputs.build-output }}
+          fail_on_unmatched_files: true
